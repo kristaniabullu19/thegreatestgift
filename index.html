@@ -164,12 +164,18 @@ function next(){
   busy=false;
  },1300);
 }
-function reset(){
+async function reset(){
  if(busy)return;
  busy=true;
- boxes.forEach(b=>b.classList.remove('open','gone'));
- step=0;setZ();intro(false);
- setTimeout(()=>busy=false,1400);
+ boxes[0].classList.remove('hint');
+ for(let i=boxes.length-1;i>=0;i--){
+  boxes[i].classList.remove('open','gone');
+  step=i;setZ();
+  await new Promise(resolve=>setTimeout(resolve,1300));
+ }
+ intro(false);
+ await new Promise(resolve=>setTimeout(resolve,1400));
+ busy=false;
 }
 $('stage').addEventListener('click',next);
 $('stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
